@@ -42,21 +42,31 @@ rather than on tracegood.org** — someone who controls the website still does n
 this page.
 
 ```
-untrusted comment: minisign public key for TraceGood donation addresses
-<PUBLIC KEY GOES HERE — generate with: minisign -G -p tracegood.pub -s tracegood.key>
+untrusted comment: minisign public key B0DA2DBBE1E53539
+RWQ5NeXhuy3asJCfGJ90PSCHE//lJUFjHShf8KHL3gjxGtlX065Q1dQL
 ```
 
-Verify a published address file with:
+The signed address file is `addresses.txt` in this organisation's `.github` repository,
+with a [step-by-step walkthrough](https://github.com/Tracegood/.github/blob/main/VERIFY.md)
+beside it. The short version:
 
 ```
-minisign -Vm addresses.json -P '<the key above>'
+curl -LO https://raw.githubusercontent.com/Tracegood/.github/main/addresses.txt
+curl -LO https://raw.githubusercontent.com/Tracegood/.github/main/addresses.txt.minisig
+minisign -Vm addresses.txt -P 'RWQ5NeXhuy3asJCfGJ90PSCHE//lJUFjHShf8KHL3gjxGtlX065Q1dQL'
 ```
 
-If the signature does not verify, **do not send anything**, and tell us at
-support@tracegood.org.
+Then compare the addresses in that file against the ones shown on
+**[tracegood.org/transparency](https://tracegood.org/transparency)**, character for
+character. The signature proves the file came from us; only your own comparison proves the
+website is showing you the same thing.
 
-> Not yet generated. Until this block holds a real key, treat every address on the website as
-> unsigned and unverifiable — including by us.
+If the signature does not verify, or the file disagrees with the website, **do not send
+anything**, and tell us at support@tracegood.org.
+
+An address on the website that shows no signature link is genuinely unsigned, and the site
+says so on that address rather than hiding it. Treat it with the same suspicion you would
+treat any address you found on the internet.
 
 ## Where we exist
 
